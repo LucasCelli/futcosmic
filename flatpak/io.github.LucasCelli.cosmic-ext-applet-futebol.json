@@ -37,7 +37,7 @@
         {
           "type": "git",
           "url": "https://github.com/LucasCelli/futtracker.git",
-          "tag": "v0.1.1",
+          "tag": "v0.1.2",
           "commit": "PREENCHER_COM_O_SHA_DO_TAG"
         },
         "cargo-sources.json"

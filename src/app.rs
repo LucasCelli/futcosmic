@@ -430,7 +430,7 @@ impl AppModel {
                 widget::row::with_children(vec![
                     widget::icon(ball_icon()).size(40).into(),
                     widget::column::with_children(vec![
-                        widget::text::title4("Futebol Cosmic").into(),
+                        widget::text::title4("FutTracker").into(),
                         widget::text::caption(concat!("Versão ", env!("CARGO_PKG_VERSION"))).into(),
                     ])
                     .into(),
@@ -439,7 +439,7 @@ impl AppModel {
                 .align_y(Alignment::Center)
                 .into(),
                 widget::text::body(
-                    "Placar ao vivo, agenda e resultados dos seus times e ligas no painel do COSMIC.",
+                    "Placar ao vivo, agenda e resultados dos seus times e ligas, para o desktop COSMIC™.",
                 )
                 .into(),
             ]),

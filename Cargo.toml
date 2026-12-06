@@ -1,10 +1,10 @@
 [package]
 name = "cosmic-ext-applet-futebol"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 license = "GPL-3.0-only"
-description = "Placar ao vivo e agenda de futebol no painel do COSMIC"
-repository = "https://github.com/LucasCelli/futcosmic"
+description = "Placar ao vivo e agenda de futebol para o desktop COSMIC™"
+repository = "https://github.com/LucasCelli/futtracker"
 authors = ["Lucas Celli"]
 
 [dependencies]

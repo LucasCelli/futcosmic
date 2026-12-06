@@ -1,6 +1,6 @@
-# Futebol Cosmic: applet de placar para o COSMIC
+# FutTracker: placar de futebol para o desktop COSMIC™
 
-Placar ao vivo, agenda e resultados de futebol direto no painel do [COSMIC](https://system76.com/cosmic) (Pop!_OS 24.04+). Escrito em Rust com `libcosmic`.
+Placar ao vivo, agenda e resultados de futebol direto no painel do desktop [COSMIC™](https://system76.com/cosmic) (Pop!_OS 24.04+). Escrito em Rust com `libcosmic`.
 
 - **Painel:** mostra o placar e o minuto do jogo ao vivo (`FLA 2–1 PAL · 72′`). Sem jogo ao vivo, mostra o próximo jogo (`FLA × PAL · dom, 16h`). Em painel vertical aparece só o ícone, com os detalhes no tooltip.
 - **Pop-up:** seções Ao vivo, Próximos jogos e Resultados recentes, em blocos com a cor de cada competição.
@@ -36,7 +36,7 @@ Compilar e instalar para o seu usuário (em `~/.local`, sem sudo):
 ./install.sh
 ```
 
-Depois adicione em **Configurações → Área de trabalho → Painel → Applets → Adicionar applet → Futebol Cosmic**.
+Depois adicione em **Configurações → Área de trabalho → Painel → Applets → Adicionar applet → FutTracker**.
 
 Para desinstalar: `./install.sh --remover`.
 
@@ -76,6 +76,10 @@ Imprime no terminal o texto do painel e as listas do pop-up.
 | `src/config.rs` | Preferências via `cosmic-config` |
 | `data/` | Entrada `.desktop`, metainfo AppStream e ícone |
 | `flatpak/` | Manifesto para empacotar como Flatpak |
+
+## Marca
+
+COSMIC™ é marca registrada da System76. O FutTracker é um projeto independente de terceiros, feito para o desktop COSMIC™, sem afiliação nem endosso da System76.
 
 ## Licença
 

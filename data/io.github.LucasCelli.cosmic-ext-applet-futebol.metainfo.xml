@@ -31,6 +31,28 @@
   <content_rating type="oars-1.1" />
   <icon type="stock">io.github.LucasCelli.cosmic-ext-applet-futebol-symbolic</icon>
   <launchable type="desktop-id">io.github.LucasCelli.cosmic-ext-applet-futebol.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/LucasCelli/futcosmic/v0.1.0/data/screenshots/jogos.png</image>
+      <caption>Jogos ao vivo, próximos e resultados, com a cor de cada competição</caption>
+      <caption xml:lang="en">Live, upcoming and recent matches, coloured by competition</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/LucasCelli/futcosmic/v0.1.0/data/screenshots/times.png</image>
+      <caption>Meus Times: vários favoritos e busca de times</caption>
+      <caption xml:lang="en">My Teams: multiple favourites and team search</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/LucasCelli/futcosmic/v0.1.0/data/screenshots/ligas.png</image>
+      <caption>Ligas acompanhadas, agrupadas por país</caption>
+      <caption xml:lang="en">Followed leagues, grouped by country</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/LucasCelli/futcosmic/v0.1.0/data/screenshots/sobre.png</image>
+      <caption>Sobre: autoria e links do projeto</caption>
+      <caption xml:lang="en">About: author and project links</caption>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="0.1.0" date="2026-12-06">
       <description>

@@ -8,6 +8,13 @@ Placar ao vivo, agenda e resultados de futebol direto no painel do [COSMIC](http
 - **Ligas:** mais de 30 competições (Brasileirão A e B, Copa do Brasil, estaduais, Libertadores, Sul-Americana, ligas europeias, Champions League, Copa do Mundo e outras), com busca.
 - **Sem conta e sem chave de API.** Preferências e cache ficam no seu computador.
 
+<p>
+  <img src="data/screenshots/jogos.png" width="24%" alt="Aba Jogos">
+  <img src="data/screenshots/times.png" width="24%" alt="Aba Meus Times">
+  <img src="data/screenshots/ligas.png" width="24%" alt="Aba Ligas">
+  <img src="data/screenshots/sobre.png" width="24%" alt="Tela Sobre">
+</p>
+
 ## Instalação
 
 ### Pela COSMIC Store

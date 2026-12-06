@@ -301,7 +301,7 @@ pub fn league_color(slug: &str) -> Option<u32> {
         "bra.copa_do_brazil" => 0xD4A017,    // dourado
         "bra.camp.paulista" => 0xE53935,     // vermelho
         "bra.camp.carioca" => 0xEF6C00,      // laranja
-        "bra.camp.mineiro" => 0x8E24AA,      // roxo
+        "bra.camp.mineiro" => 0xB45CD8,      // roxo
         "bra.camp.gaucho" => 0xC0392B,       // vermelho escuro
         "arg.1" => 0x4FA3DC,                 // azul celeste
         "eng.1" => 0x9B59D0,                 // roxo Premier League

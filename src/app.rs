@@ -16,6 +16,9 @@ use crate::model::{self, Match, MatchCache, TeamCache, TeamInfo};
 
 pub const APP_ID: &str = "io.github.LucasCelli.cosmic-ext-applet-futebol";
 
+const REPO_URL: &str = env!("CARGO_PKG_REPOSITORY");
+const ISSUES_URL: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/issues");
+
 const BALL_SVG: &[u8] =
     include_bytes!("../data/io.github.LucasCelli.cosmic-ext-applet-futebol-symbolic.svg");
 
@@ -40,6 +43,8 @@ pub struct AppModel {
     generation: u64,
 
     page: Page,
+    /// Tela "Sobre" aberta pelo botão de informações.
+    show_about: bool,
     tabs: segmented_button::SingleSelectModel,
     team_query: String,
     league_query: String,
@@ -65,6 +70,8 @@ pub enum Message {
     LeagueQuery(String),
     ToggleLeague(String, bool),
     TeamsLoaded(Result<Vec<TeamInfo>, String>),
+    ToggleAbout,
+    OpenUrl(&'static str),
 }
 
 fn ball_icon() -> widget::icon::Handle {
@@ -401,6 +408,62 @@ impl AppModel {
         out
     }
 
+    fn about_page(&self) -> Vec<Element<'_, Message>> {
+        let link = |label: &'static str, icon: &'static str, url: &'static str| {
+            Element::from(
+                cosmic::applet::menu_button(
+                    widget::row::with_children(vec![
+                        widget::icon::from_name(icon).size(16).into(),
+                        widget::text::body(label).width(Length::Fill).into(),
+                        widget::icon::from_name("external-link-symbolic")
+                            .size(16)
+                            .into(),
+                    ])
+                    .spacing(12)
+                    .align_y(Alignment::Center),
+                )
+                .on_press(Message::OpenUrl(url)),
+            )
+        };
+        vec![
+            card(vec![
+                widget::row::with_children(vec![
+                    widget::icon(ball_icon()).size(40).into(),
+                    widget::column::with_children(vec![
+                        widget::text::title4("Futebol").into(),
+                        widget::text::caption(concat!("Versão ", env!("CARGO_PKG_VERSION"))).into(),
+                    ])
+                    .into(),
+                ])
+                .spacing(14)
+                .align_y(Alignment::Center)
+                .into(),
+                widget::text::body(
+                    "Placar ao vivo, agenda e resultados dos seus times e ligas no painel do COSMIC.",
+                )
+                .into(),
+            ]),
+            section(
+                "Autoria",
+                card(vec![
+                    widget::text::body("Lucas Celli").font(cosmic::font::semibold()).into(),
+                    widget::text::caption("Software livre sob a licença GPL-3.0").into(),
+                ]),
+            ),
+            section(
+                "Links",
+                menu_card(vec![
+                    link("Repositório no GitHub", "folder-remote-symbolic", REPO_URL),
+                    link("Reportar um problema", "dialog-warning-symbolic", ISSUES_URL),
+                ]),
+            ),
+            widget::text::caption(
+                "Dados de placares: endpoints públicos da ESPN. Projeto independente, sem afiliação com a ESPN.",
+            )
+            .into(),
+        ]
+    }
+
     fn status_line(&self) -> String {
         let mut text = match self.updated {
             Some(t) => format!("Atualizado {}", model::clock_label(t)),
@@ -503,6 +566,7 @@ impl cosmic::Application for AppModel {
             last_attempt: None,
             generation: 0,
             page: Page::Games,
+            show_about: false,
             tabs,
             team_query: String::new(),
             league_query: String::new(),
@@ -579,29 +643,45 @@ impl cosmic::Application for AppModel {
     }
 
     fn view_window(&self, _id: Id) -> Element<'_, Message> {
-        // Cabeçalho no estilo do CodexBar: status à esquerda, ação à direita.
-        let header = widget::row::with_children(vec![
-            widget::text::caption(self.status_line())
-                .width(Length::Fill)
-                .into(),
-            widget::button::icon(widget::icon::from_name("view-refresh-symbolic"))
-                .on_press(Message::Refresh)
-                .into(),
-        ])
-        .align_y(Alignment::Center)
-        .padding([0, 8, 0, MARGIN]);
-
-        let tabs = widget::container(
-            widget::segmented_control::horizontal(&self.tabs).on_activate(Message::Tab),
-        )
-        .padding([0, MARGIN]);
-
-        let mut rows = match self.page {
-            Page::Games => self.games_page(),
-            Page::Team => self.team_page(),
-            Page::Leagues => self.leagues_page(),
+        // Cabeçalho no estilo do CodexBar: status à esquerda, ações à direita.
+        let header: Element<'_, Message> = if self.show_about {
+            widget::row::with_children(vec![
+                widget::button::icon(widget::icon::from_name("go-previous-symbolic"))
+                    .on_press(Message::ToggleAbout)
+                    .into(),
+                widget::text::heading("Sobre").width(Length::Fill).into(),
+            ])
+            .spacing(4)
+            .align_y(Alignment::Center)
+            .padding([0, MARGIN, 0, 8])
+            .into()
+        } else {
+            widget::row::with_children(vec![
+                widget::text::caption(self.status_line())
+                    .width(Length::Fill)
+                    .into(),
+                widget::button::icon(widget::icon::from_name("help-about-symbolic"))
+                    .on_press(Message::ToggleAbout)
+                    .into(),
+                widget::button::icon(widget::icon::from_name("view-refresh-symbolic"))
+                    .on_press(Message::Refresh)
+                    .into(),
+            ])
+            .align_y(Alignment::Center)
+            .padding([0, 8, 0, MARGIN])
+            .into()
         };
-        if self.page == Page::Games {
+
+        let mut rows = if self.show_about {
+            self.about_page()
+        } else {
+            match self.page {
+                Page::Games => self.games_page(),
+                Page::Team => self.team_page(),
+                Page::Leagues => self.leagues_page(),
+            }
+        };
+        if self.page == Page::Games && !self.show_about {
             if let Some(err) = &self.error {
                 rows.push(
                     widget::text::caption(format!(
@@ -622,9 +702,16 @@ impl cosmic::Application for AppModel {
         )
         .max_height(520.0);
 
-        let content = widget::column::with_children(vec![header.into(), tabs.into(), body.into()])
-            .spacing(12)
-            .padding([8, 0, 16, 0]);
+        let mut content = widget::column::with_children(vec![header]);
+        if !self.show_about {
+            content = content.push(
+                widget::container(
+                    widget::segmented_control::horizontal(&self.tabs).on_activate(Message::Tab),
+                )
+                .padding([0, MARGIN]),
+            );
+        }
+        let content = content.push(body).spacing(12).padding([8, 0, 16, 0]);
 
         self.core.applet.popup_container(content).into()
     }
@@ -735,6 +822,7 @@ impl cosmic::Application for AppModel {
             }
             Message::TogglePopup => {
                 return if let Some(p) = self.popup.take() {
+                    self.show_about = false;
                     destroy_popup(p)
                 } else {
                     let new_id = Id::unique();
@@ -771,9 +859,20 @@ impl cosmic::Application for AppModel {
                     Task::batch([open, refresh])
                 };
             }
+            Message::ToggleAbout => self.show_about = !self.show_about,
+            Message::OpenUrl(url) => {
+                // xdg-open também funciona dentro do Flatpak (via portal).
+                if let Err(err) = std::process::Command::new("xdg-open").arg(url).spawn() {
+                    eprintln!("não foi possível abrir {url}: {err}");
+                }
+                if let Some(p) = self.popup.take() {
+                    return destroy_popup(p);
+                }
+            }
             Message::PopupClosed(id) => {
                 if self.popup.as_ref() == Some(&id) {
                     self.popup = None;
+                    self.show_about = false;
                 }
             }
         }

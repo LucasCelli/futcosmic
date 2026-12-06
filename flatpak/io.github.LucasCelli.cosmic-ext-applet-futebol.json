@@ -4,9 +4,12 @@
   "runtime-version": "25.08",
   "sdk": "org.freedesktop.Sdk",
   "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
   "command": "cosmic-ext-applet-futebol",
   "finish-args": [
     "--share=network",
+    "--share=ipc",
     "--socket=wayland",
     "--device=dri",
     "--filesystem=xdg-config/cosmic:rw",
@@ -34,7 +37,7 @@
         {
           "type": "git",
           "url": "https://github.com/LucasCelli/futcosmic.git",
-          "tag": "v0.1.0",
+          "tag": "v0.1.1",
           "commit": "PREENCHER_COM_O_SHA_DO_TAG"
         },
         "cargo-sources.json"

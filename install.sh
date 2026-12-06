@@ -39,4 +39,4 @@ if command -v update-desktop-database >/dev/null; then
 fi
 
 echo "Instalado: $BIN"
-echo "Adicione em Configurações → Área de trabalho → Painel → Applets → Adicionar applet → Futebol"
+echo "Adicione em Configurações → Área de trabalho → Painel → Applets → Adicionar applet → Futebol Cosmic"

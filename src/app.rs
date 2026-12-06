@@ -430,7 +430,7 @@ impl AppModel {
                 widget::row::with_children(vec![
                     widget::icon(ball_icon()).size(40).into(),
                     widget::column::with_children(vec![
-                        widget::text::title4("Futebol").into(),
+                        widget::text::title4("Futebol Cosmic").into(),
                         widget::text::caption(concat!("Versão ", env!("CARGO_PKG_VERSION"))).into(),
                     ])
                     .into(),
@@ -645,13 +645,13 @@ impl cosmic::Application for AppModel {
     fn view_window(&self, _id: Id) -> Element<'_, Message> {
         // Cabeçalho no estilo do CodexBar: status à esquerda, ações à direita.
         let header: Element<'_, Message> = if self.show_about {
+            // Seta e palavra formam um só botão: clicar em qualquer um volta.
             widget::row::with_children(vec![
-                widget::button::icon(widget::icon::from_name("go-previous-symbolic"))
+                widget::button::text("Sobre")
+                    .leading_icon(widget::icon::from_name("go-previous-symbolic"))
                     .on_press(Message::ToggleAbout)
                     .into(),
-                widget::text::heading("Sobre").width(Length::Fill).into(),
             ])
-            .spacing(4)
             .align_y(Alignment::Center)
             .padding([0, MARGIN, 0, 8])
             .into()

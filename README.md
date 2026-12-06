@@ -1,4 +1,4 @@
-# Futebol: applet de placar para o COSMIC
+# Futebol Cosmic: applet de placar para o COSMIC
 
 Placar ao vivo, agenda e resultados de futebol direto no painel do [COSMIC](https://system76.com/cosmic) (Pop!_OS 24.04+). Escrito em Rust com `libcosmic`.
 
@@ -36,7 +36,7 @@ Compilar e instalar para o seu usuário (em `~/.local`, sem sudo):
 ./install.sh
 ```
 
-Depois adicione em **Configurações → Área de trabalho → Painel → Applets → Adicionar applet → Futebol**.
+Depois adicione em **Configurações → Área de trabalho → Painel → Applets → Adicionar applet → Futebol Cosmic**.
 
 Para desinstalar: `./install.sh --remover`.
 

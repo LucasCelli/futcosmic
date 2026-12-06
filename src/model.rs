@@ -277,7 +277,7 @@ pub fn panel_label(matches: &[Match], cfg: &Config) -> PanelLabel {
 
     PanelLabel {
         text: if cfg.is_empty() {
-            "Futebol".into()
+            "Futebol Cosmic".into()
         } else {
             "Sem jogo marcado".into()
         },

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Futebol
+Name[en]=Football Scores
+Comment=Placar ao vivo e agenda dos seus times e das ligas que você acompanha
+Comment[en]=Live scores and fixtures for your teams and leagues
+Type=Application
+Icon=io.github.LucasCelli.cosmic-ext-applet-futebol-symbolic
+Exec=cosmic-ext-applet-futebol
+Terminal=false
+StartupNotify=false
+Categories=COSMIC;
+Keywords=COSMIC;applet;futebol;placar;soccer;football;scores;
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
+X-OverflowPriority=10

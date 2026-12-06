@@ -1,0 +1,44 @@
+{
+  "id": "io.github.LucasCelli.cosmic-ext-applet-futebol",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "command": "cosmic-ext-applet-futebol",
+  "finish-args": [
+    "--share=network",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:rw",
+    "--talk-name=com.system76.CosmicSettingsDaemon"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-futebol/cargo"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-futebol",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo --offline fetch --manifest-path Cargo.toml --verbose",
+        "cargo --offline build --release --locked --verbose",
+        "install -Dm0755 ./target/release/cosmic-ext-applet-futebol /app/bin/cosmic-ext-applet-futebol",
+        "install -Dm0644 ./data/io.github.LucasCelli.cosmic-ext-applet-futebol.desktop -t /app/share/applications/",
+        "install -Dm0644 ./data/io.github.LucasCelli.cosmic-ext-applet-futebol.metainfo.xml -t /app/share/metainfo/",
+        "install -Dm0644 ./data/io.github.LucasCelli.cosmic-ext-applet-futebol-symbolic.svg -t /app/share/icons/hicolor/scalable/apps/"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/LucasCelli/futcosmic.git",
+          "tag": "v0.1.0",
+          "commit": "PREENCHER_COM_O_SHA_DO_TAG"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

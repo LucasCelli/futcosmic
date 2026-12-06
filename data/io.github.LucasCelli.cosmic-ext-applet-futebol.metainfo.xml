@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.LucasCelli.cosmic-ext-applet-futebol</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <project_group>COSMIC</project_group>
+  <developer id="io.github.lucascelli">
+    <name>Lucas Celli</name>
+  </developer>
+  <name>Futebol</name>
+  <name xml:lang="en">Football Scores</name>
+  <summary>Placar ao vivo e agenda de futebol no painel do COSMIC</summary>
+  <summary xml:lang="en">Live football scores and fixtures in the COSMIC panel</summary>
+  <description>
+    <p>Acompanhe seus times e ligas direto do painel: placar e minuto dos jogos ao vivo, próximos jogos no fuso do sistema e resultados recentes.</p>
+    <p xml:lang="en">Follow your teams and leagues from the panel: live score and minute, upcoming fixtures in your local time zone and recent results.</p>
+    <ul>
+      <li>Vários times favoritos, acompanhados em todas as competições cobertas</li>
+      <li xml:lang="en">Multiple favourite teams, followed across every covered competition</li>
+      <li>Mais de 30 ligas e copas: Brasileirão, estaduais, Libertadores, ligas europeias, Champions League e outras</li>
+      <li xml:lang="en">30+ leagues and cups: Brazilian Série A, state leagues, Libertadores, European leagues, Champions League and more</li>
+      <li>Sem conta e sem chave de API: tudo fica salvo localmente</li>
+      <li xml:lang="en">No account or API key needed: everything is stored locally</li>
+    </ul>
+    <p>Dados de placares dos endpoints públicos da ESPN. Projeto independente, sem afiliação com a ESPN.</p>
+    <p xml:lang="en">Score data from ESPN public endpoints. Independent project, not affiliated with ESPN.</p>
+  </description>
+  <url type="homepage">https://github.com/LucasCelli/futcosmic</url>
+  <url type="bugtracker">https://github.com/LucasCelli/futcosmic/issues</url>
+  <url type="vcs-browser">https://github.com/LucasCelli/futcosmic</url>
+  <content_rating type="oars-1.1" />
+  <icon type="stock">io.github.LucasCelli.cosmic-ext-applet-futebol-symbolic</icon>
+  <launchable type="desktop-id">io.github.LucasCelli.cosmic-ext-applet-futebol.desktop</launchable>
+  <releases>
+    <release version="0.1.0" date="2026-12-06">
+      <description>
+        <p>Primeira versão: placar ao vivo, agenda, resultados, vários times favoritos e ligas acompanhadas.</p>
+        <p xml:lang="en">First release: live scores, fixtures, results, multiple favourite teams and followed leagues.</p>
+      </description>
+    </release>
+  </releases>
+  <provides>
+    <id>com.system76.CosmicApplet</id>
+    <binaries>
+      <binary>cosmic-ext-applet-futebol</binary>
+    </binaries>
+  </provides>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <requires>
+    <internet>always</internet>
+  </requires>
+</component>
